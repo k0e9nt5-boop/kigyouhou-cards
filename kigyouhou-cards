@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="企業法カードv3">
+  <title>企業法 最小部品カード v3（全109問）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(96px + var(--safe-bottom));
+    }
+    /* アンバー系マーカーハイライト */
+    .marker-highlight {
+      background: linear-gradient(transparent 55%, #fde68a 55%, #fde68a 92%, transparent 92%);
+      font-weight: 700;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    /* 横スクロールバー非表示（フィルター用） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* スムーズな解答展開アニメーション */
+    .answer-panel {
+      transition: all 0.2s ease-out;
+    }
+    /* 下部固定アクションバーのセーフエリア対応 */
+    .bottom-action-bar {
+      padding-bottom: calc(12px + var(--safe-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-900 text-white flex items-center justify-center font-bold text-base shrink-0 shadow-sm">
+            企
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate">企業法 最小部品カード</h1>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 shrink-0">
+                v3 改訂版（全109問・裏取り済）
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 truncate mt-0.5">令和9年論文式（法令基準日：R9.4.1）｜条文 → ①趣旨・②基準語</p>
+          </div>
+        </div>
+        <button id="openManageBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 active:scale-95 text-white text-xs font-semibold shadow-sm transition">
+          ＋追加 / 管理
+        </button>
+      </div>
+
+      <!-- 全体習得率バー -->
+      <div class="mt-2.5">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span class="font-medium text-slate-600">全体習得 <span id="masteredCountText" class="font-bold text-slate-900">0 / 109問</span></span>
+          <span id="masteredPercentText" class="font-bold text-indigo-700">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="masteredProgressBar" class="h-full bg-indigo-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- モード切替タブ -->
+      <div class="mt-3 grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+        <button id="tabStudy" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-900 shadow-sm">
+          カード学習
+        </button>
+        <button id="tabList" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+          一覧・検索
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="max-w-2xl mx-auto px-4 pt-3">
+
+    <!-- フィルター＆検索エリア -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm mb-3">
+      <!-- 検索バー＋シャッフル -->
+      <div class="flex items-center gap-2 mb-2.5">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="条文・テーマ・趣旨・基準語を検索..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition">
+        </div>
+        <button id="shuffleBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition" title="シャッフル切替">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h4l3 6m0 0l3 6h6m-9-6l3-6h6M4 20h4l2-4m10 4l-2-2m2 2l-2 2m2-16l-2-2m2 2l-2 2"/>
+          </svg>
+          <span id="shuffleBtnText">通常順</span>
+        </button>
+      </div>
+
+      <!-- ステータスフィルター -->
+      <div id="statusFilterRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-1.5 border-b border-slate-100">
+        <!-- JSで描画 -->
+      </div>
+
+      <!-- 分野フィルター -->
+      <div id="categoryFilterRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+        <!-- JSで描画 -->
+      </div>
+    </section>
+
+    <!-- 学習モード -->
+    <section id="studyView">
+      <!-- 進捗＆前へ次へヘッダー -->
+      <div class="flex items-center justify-between text-xs text-slate-500 mb-2 px-1">
+        <span id="studyCounterText" class="font-semibold text-slate-700">1 / 109</span>
+        <div class="flex items-center gap-2">
+          <button id="prevCardBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium active:scale-95 transition">← 前へ</button>
+          <button id="nextCardBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium active:scale-95 transition">次へ →</button>
+        </div>
+      </div>
+
+      <!-- カード本体 -->
+      <div id="studyCardContainer">
+        <!-- JSで描画 -->
+      </div>
+
+      <!-- PCショートカット案内 -->
+      <p class="hidden sm:block text-center text-[11px] text-slate-400 mt-4">
+        ショートカット：Space（解答開閉）｜1 / ←（もう一度×）｜2 / →（覚えた○）｜S（★要チェック）
+      </p>
+    </section>
+
+    <!-- 一覧・検索モード -->
+    <section id="listView" class="hidden">
+      <div class="flex items-center justify-between mb-2.5 px-1">
+        <span id="listCountText" class="text-xs font-semibold text-slate-600">該当 109件</span>
+        <button id="toggleAllAnswersBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-indigo-800 text-xs font-semibold active:scale-95 transition shadow-sm">
+          解答をすべて開く
+        </button>
+      </div>
+      <div id="listContainer" class="space-y-2.5">
+        <!-- JSで描画 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 下部固定アクションバー（学習モード用・片手親指最適化） -->
+  <div id="bottomActionBar" class="bottom-action-bar fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] px-3 pt-2.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-12 gap-2">
+      <button id="actionAgainBtn" type="button" class="col-span-5 py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 active:scale-[0.98] border border-rose-200 text-rose-700 font-bold text-sm flex items-center justify-center gap-1.5 transition shadow-sm">
+        <span class="text-base leading-none">×</span>
+        <span>もう一度</span>
+      </button>
+      <button id="actionMasteredBtn" type="button" class="col-span-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-sm flex items-center justify-center gap-1.5 transition shadow-sm">
+        <span class="text-base leading-none">○</span>
+        <span>覚えた！</span>
+      </button>
+      <button id="actionStarBtn" type="button" class="col-span-2 py-3.5 rounded-2xl bg-slate-50 hover:bg-amber-50 active:scale-[0.98] border border-slate-200 text-slate-500 font-bold text-lg flex items-center justify-center transition shadow-sm" title="要チェック切替">
+        ★
+      </button>
+    </div>
+  </div>
+
+  <!-- カード編集・新規追加モーダル -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h2 id="editModalTitle" class="text-base font-bold text-slate-900">カードを編集</h2>
+        <button id="closeEditModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="editForm" class="space-y-3 mt-4">
+        <input type="hidden" id="editCardId">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">分野</label>
+            <select id="editCategory" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">条文番号</label>
+            <input id="editArticle" type="text" required class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30" placeholder="例：310条1項">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">テーマ・論点</label>
+          <input id="editTitle" type="text" required class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30" placeholder="例：代理人資格の定款制限">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">① 条文の趣旨</label>
+          <textarea id="editPurpose" rows="2" required class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">② 規範の基準語 <span class="font-normal text-slate-400">（**太字マーカー**で囲めます）</span></label>
+          <textarea id="editStandard" rows="3" required class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">二項対立メモ・注意</label>
+          <textarea id="editNote" rows="3" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button id="deleteCardBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 hidden">このカードを削除</button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="cancelEditBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">キャンセル</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-900 text-white text-xs font-semibold shadow-sm">保存する</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 追加・管理モーダル -->
+  <div id="manageModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h2 class="text-base font-bold text-slate-900">カード追加・データ管理</h2>
+        <button id="closeManageModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+
+      <div class="space-y-4 mt-4">
+        <!-- 1件新規追加 -->
+        <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-indigo-950">オリジナルカードを1件追加</p>
+            <p class="text-xs text-slate-600 mt-0.5">答練やテキストの論点を自由に足せます</p>
+          </div>
+          <button id="openAddSingleBtn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-900 text-white text-xs font-semibold shadow-sm">＋ 新規作成</button>
+        </div>
+
+        <!-- CSV/TSV一括取込 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <p class="text-sm font-bold text-slate-900">CSV / TSV 一括取り込み</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">1行1問：<code class="bg-white px-1 rounded">分野,条文,テーマ,趣旨,基準語,メモ</code>（タブ区切りも可）</p>
+          <textarea id="bulkImportText" rows="3" class="w-full mt-2 px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30" placeholder="総則,民法94条2項,虚偽表示の類推適用,外観信頼の保護,外観・帰責性・信頼,テキスト参照"></textarea>
+          <button id="bulkImportBtn" type="button" class="mt-2 w-full py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">一括追加する</button>
+        </div>
+
+        <!-- JSONバックアップ・復元 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <div>
+            <p class="text-sm font-bold text-slate-900">JSONバックアップ / 復元</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">iPhoneの機種変更やブラウザ履歴消去に備えて保存できます</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="downloadJsonBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-semibold shadow-xs">JSONファイル保存</button>
+            <button id="copyJsonBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-semibold shadow-xs">JSONをコピー</button>
+          </div>
+          <div class="pt-1 border-t border-slate-200/80">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">JSONから復元（ファイル選択 または 貼り付け）</label>
+            <input id="restoreJsonFile" type="file" accept=".json,application/json" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-800 mb-2">
+            <textarea id="restoreJsonText" rows="2" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl" placeholder="コピーしたJSON文字列をここに貼り付けて復元..."></textarea>
+            <button id="restoreJsonTextBtn" type="button" class="mt-1.5 w-full py-2 rounded-xl bg-indigo-800 text-white text-xs font-semibold">貼り付けたJSONで復元</button>
+          </div>
+        </div>
+
+        <!-- リセット操作 -->
+        <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-200/80 space-y-2">
+          <p class="text-sm font-bold text-rose-900">リセット</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="resetProgressBtn" type="button" class="py-2 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-semibold">進捗のみリセット</button>
+            <button id="resetAllBtn" type="button" class="py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">初期109問へ戻す</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- カスタム確認モーダル（confirm()の代替） -->
+  <div id="confirmModal" class="fixed inset-0 z-[60] hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">確認</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 mt-5">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">キャンセル</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知（alert()の代替） -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-lg transition-opacity duration-200">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 全11分野・109問の完全データ（令和9年論文式・裏取り済み v3）
+    // =========================================================================
+    const CATEGORIES = [
+      "総則",
+      "設立",
+      "株式・株券",
+      "株主総会",
+      "取締役・取締役会",
+      "監査役・委員会",
+      "役員責任・代表訴訟",
+      "資金調達",
+      "計算・配当",
+      "組織再編・解散",
+      "商法・金商法"
+    ];
+
+    const INITIAL_CARDS = [
+      // ■分野1：総則（2問）
+      {
+        id: 1,
+        category: "総則",
+        article: "民法1条3項（権利濫用の禁止）",
+        title: "法人格否認の法理",
+        purpose: "法人格の独立性・有限責任原則 vs 法人制度の濫用からの債権者救済",
+        standard: "①**法人格の形骸化**（実体なき空洞化）、又は②**法人格の濫用**（支配要件＋違法・不当な目的）があるときは特定事案限りで法人格を否認",
+        note: "会社そのものが消滅するわけではなく、当該紛争の当事者間でのみ独立性が否定される。※信義則は民法1条2項。テキストにより1条2項・3項を根拠とする場合あり。",
+        revised: true
+      },
+      {
+        id: 2,
+        category: "総則",
+        article: "民法34条",
+        title: "会社の権利能力と定款の目的の範囲",
+        purpose: "定款の目的による権利能力の画定 vs 社会的実在としての企業活動の自由",
+        standard: "「目的の範囲内」＝定款記載の目的に限らず、**目的遂行に直接・間接に必要な行為**を含み、客観的・抽象的に判断（八幡製鉄事件）",
+        note: "政治献金も、会社の規模・経営実績等に照らし**相当な範囲内**であれば目的の範囲内かつ善管注意義務違反にならない。",
+        revised: false
+      },
+
+      // ■分野2：設立（7問）
+      {
+        id: 3,
+        category: "設立",
+        article: "28条1〜4号・33条",
+        title: "変態設立事項・開業準備行為",
+        purpose: "会社財産の充実確保・過大評価の防止",
+        standard: "定款記載なき財産引受は**無効**（追認も不可）／開業準備行為は原則不可",
+        note: "33条10項（500万円以下・市場価格・弁護士等証明）は検査役不要。",
+        revised: false
+      },
+      {
+        id: 4,
+        category: "設立",
+        article: "34条1項・52条の2",
+        title: "発起設立の仮装払込み（見せ金）",
+        purpose: "資本充実の原則（会社財産の確保）",
+        standard: "仮装発起人は**全額支払義務**（無過失責任・総株主の同意で免除可：55条）／関与した発起人・設立時取締役は過失責任（52条の2第2項）",
+        note: "仮装者は支払うまで権利行使不可（52条の2第4項）。悪意・重過失ない譲受人は行使可（5項）。",
+        revised: false
+      },
+      {
+        id: 5,
+        category: "設立",
+        article: "35条・50条2項・63条2項・208条4項",
+        title: "権利株の譲渡制限（法律による制限）",
+        purpose: "設立・新株発行手続の事務煩雑化防止・投機的取引の抑止",
+        standard: "当事者間では有効だが、**会社に対抗することができない**",
+        note: "4条文の段階差：35条＝発起人（出資履行前）／50条2項＝発起人（出資履行後〜成立前）／63条2項＝設立時募集株式の引受人／208条4項＝募集株式の引受人。定款の譲渡制限（107条等）と区別。",
+        revised: true
+      },
+      {
+        id: 6,
+        category: "設立",
+        article: "52条1項・2項（・103条1項）",
+        title: "現物出資財産の価額不足責任",
+        purpose: "資本充実の原則・債権者保護",
+        standard: "不足額の連帯支払義務。**給付発起人は1号（検査役調査）・2号（無過失証明）ともに免責不可**。募集設立（103条1項）は2号のみ不可（1号は免責可）",
+        note: "発起設立と募集設立、給付発起人と他の発起人・設立時取締役で免責範囲が異なる点が最頻出。",
+        revised: true
+      },
+      {
+        id: 7,
+        category: "設立",
+        article: "53条1項・2項",
+        title: "発起人等の任務懈怠責任",
+        purpose: "設立事務の適正化・第三者保護",
+        standard: "1項＝任務懈怠＋過失＋損害＋因果関係／2項＝**悪意又は重過失**",
+        note: "423条1項・429条1項の設立版。会社不成立時は発起人が連帯責任（56条）。",
+        revised: false
+      },
+      {
+        id: 8,
+        category: "設立",
+        article: "102条の2・102条3項・4項・103条2項",
+        title: "募集設立の仮装払込み責任",
+        purpose: "資本充実の原則・設立時株主間の公平",
+        standard: "仮装引受人は**全額支払義務**（無過失・総株主の同意で免除可：102条の2第2項）／関与発起人・設立時取締役は過失責任（103条2項）",
+        note: "支払まで権利行使制限（102条3項）。悪意・重過失ない譲受人は行使可（102条4項）。発起設立（52条の2）と条文が分かれる。",
+        revised: true
+      },
+      {
+        id: 9,
+        category: "設立",
+        article: "828条1項1号・839条",
+        title: "設立無効の訴え",
+        purpose: "法的安定性・団体法上の画一的処理",
+        standard: "無効原因は**客観的瑕疵**に限定（詐欺・強迫等の主観的瑕疵は原則不可）",
+        note: "成立の日から2年以内。判決は**将来効**（遡及効なし：839条）。",
+        revised: false
+      },
+
+      // ■分野3：株式・株券（21問）
+      {
+        id: 10,
+        category: "株式・株券",
+        article: "106条",
+        title: "株式の共有・権利行使者の指定",
+        purpose: "多数の共有者による個別行使の混乱防止（会社の事務処理の便宜）",
+        standard: "権利行使者の指定・通知が必要（本文）／会社が**同意**すれば指定なしでも行使可（ただし書）",
+        note: "会社が同意しても、共有者内部で**民法252条1項（管理：持分価格過半数）**・**251条1項（変更：全員一致）**の要件を満たさない行使は無効（最判平27.2.19）。",
+        revised: true
+      },
+      {
+        id: 11,
+        category: "株式・株券",
+        article: "109条1項・2項",
+        title: "株主平等原則・属人的定め",
+        purpose: "多数派による少数派の搾取防止・出資割合に応じた公平",
+        standard: "**合理的な理由と相当な範囲内**の取扱いの差異は許容／非公開会社は属人的定め可（2項）",
+        note: "属人的定め（配当・残余財産・議決権）の変更は特殊決議（309条4項）。",
+        revised: false
+      },
+      {
+        id: 12,
+        category: "株式・株券",
+        article: "109条1項・278条（277条）",
+        title: "新株予約権無償割当てと株主平等原則",
+        purpose: "特定株主の狙い撃ち防止（109条1項・278条2項） vs 企業価値・株主共同の利益の確保",
+        standard: "新株予約権にも109条1項の**趣旨が及ぶ**／差別的取扱いは企業価値毀損防止のため必要かつ相当で、**衡平の理念に反し相当性を欠く**ものでない限り適法（ブルドックソース事件）",
+        note: "278条2項は持株数に応じた割当てを要求。企業価値毀損の判断では、総会特別決議等による**株主意思の確認**が重視される。",
+        revised: false
+      },
+      {
+        id: 13,
+        category: "株式・株券",
+        article: "120条1〜5項・施行規則21条",
+        title: "株主の権利行使に関する利益供与",
+        purpose: "会社財産の流出防止・会社運営の公正確保",
+        standard: "**特定の株主**への無償・著しく低額対価は推定（2項）／1項違反は返還義務（3項前段）／実行取締役は**無過失責任**（4項ただし書括弧書）、関与取締役（規則21条：賛成2号イ・提案2号ロ）は過失免責あり",
+        note: "「株主の権利の行使に関し」＝**権利行使に影響を与える趣旨で**（不行使も含む）。4項責任の免除は**総株主の同意**（120条5項）。",
+        revised: true
+      },
+      {
+        id: 14,
+        category: "株式・株券",
+        article: "124条1項・4項ただし書",
+        title: "基準日と基準日後の株式取得者",
+        purpose: "集団的・画一的な株主確定の便宜（1項） vs 基準日後の新株発行等による議決権付与の柔軟性",
+        standard: "基準日から**3箇月以内**に行使する権利に限定（2項）／基準日後の取得者に議決権を付与できるが**基準日株主の権利を害することができない**（4項ただし書）",
+        note: "基準日後の募集株式発行で新株主に議決権を与えても、基準日株主の持株比率低下は当然予定されており原則「害する」に当たらない（既存株式の譲受人への付与は不可）。",
+        revised: false
+      },
+      {
+        id: 15,
+        category: "株式・株券",
+        article: "125条2項・3項",
+        title: "株主名簿の閲覧謄写請求",
+        purpose: "株主・債権者による権利行使・情報収集の保障 vs 会社・他株主の利益保護・濫用防止",
+        standard: "**単独株主権**（債権者も可）・理由明示要／3項各号の拒絶事由（権利確保・行使以外の目的、業務遂行妨害等）がなければ拒絶不可",
+        note: "会計帳簿閲覧（433条：3%以上）との要件対比が頻出。3項の拒絶事由の立証責任は会社側。",
+        revised: false
+      },
+      {
+        id: 16,
+        category: "株式・株券",
+        article: "127条・128条1項・2項",
+        title: "株式譲渡自由・株券発行前の譲渡",
+        purpose: "投下資本回収の保障（127条）／流通円滑と事務便宜（128条2項）",
+        standard: "株券発行前の譲渡は会社に効力なし（ただし**不当な発行遅延**時は信義則上否定不可）",
+        note: "当事者間では有効。株券発行会社の効力要件は「株券の交付」（128条1項）。",
+        revised: false
+      },
+      {
+        id: 17,
+        category: "株式・株券",
+        article: "130条1項・2項・133条",
+        title: "株式譲渡の対抗要件・不当な名義書換拒絶",
+        purpose: "多数の株主に対する集団的・画一的な事務処理の便宜",
+        standard: "正当な理由なく名義書換を**不当に拒絶**したときは、信義則上、未了を理由に権利行使を拒めない",
+        note: "株券不発行会社＝会社・第三者への対抗要件（1項）。株券発行会社＝会社のみ（2項）。",
+        revised: false
+      },
+      {
+        id: 18,
+        category: "株式・株券",
+        article: "131条1項・2項",
+        title: "株券の権利推定・善意取得",
+        purpose: "株券の流通保護・取引の安全",
+        standard: "株券の占有者に**悪意又は重過失**がなければ権利を取得（2項ただし書）",
+        note: "譲渡制限株式の承認なき譲渡でも善意取得は成立し得るが、会社には対抗不可。",
+        revised: false
+      },
+      {
+        id: 19,
+        category: "株式・株券",
+        article: "135条1項〜3項",
+        title: "子会社による親会社株式の取得禁止",
+        purpose: "自己株式取得規制の潜脱防止（資本空洞化・支配権歪曲・相場操縦の防止）",
+        standard: "原則取得禁止（例外は2項各号＋施行規則23条のみ）／取得時は**相当の時期に処分義務**（3項）",
+        note: "違反取得の効力は**無効説 vs 有効説（相対的無効説）**で争いあり（※要テキスト確認）。保有中は議決権なし（308条1項・規則67条）。",
+        revised: false
+      },
+      {
+        id: 20,
+        category: "株式・株券",
+        article: "136条〜145条",
+        title: "譲渡制限株式の承認なき譲渡",
+        purpose: "閉鎖性維持（好ましくない者の参加防止） vs 投下資本回収",
+        standard: "承認なき譲渡は当事者間では有効、会社に対しては効力を生じない（**相対的無効**）",
+        note: "145条のみなし承認期間（2週間・40日等）に注意。株主間譲渡も定款別段の定めなき限り承認要。",
+        revised: false
+      },
+      {
+        id: 21,
+        category: "株式・株券",
+        article: "144条2項・3項",
+        title: "譲渡制限株式の売買価格決定",
+        purpose: "閉鎖性維持（譲渡不承認）と株主の投下資本回収の調和",
+        standard: "裁判所は**申立ての時における会社の資産状態その他一切の事情**を考慮して決定（3項）",
+        note: "非上場株の評価（収益還元法・配当還元法・純資産法等）や非流動性ディスカウントの可否が論点となる。",
+        revised: false
+      },
+      {
+        id: 22,
+        category: "株式・株券",
+        article: "155条・156条・157条",
+        title: "自己株式の取得（限定列挙・枠決定・都度決定）",
+        purpose: "会社財産の流出防止・株主平等原則の確保・相場操縦等の弊害防止",
+        standard: "155条各号の**限定列挙**＋156条（総会で数・対価総額・1年以内の**取得枠**決定）＋157条（取締役会等で**都度の条件**決定）",
+        note: "手続違反の効力は旧商法下判例は無効説（最判昭43.9.5）。現行法下では有効説・相対的無効説・無効説で争いあり（※要テキスト確認）。特定株主からの取得は特別決議（160条1項・309条2項2号）。",
+        revised: true
+      },
+      {
+        id: 23,
+        category: "株式・株券",
+        article: "156条・160条2項・3項（・161・162条）",
+        title: "特定株主からの自己株式取得",
+        purpose: "株主平等原則の貫徹（投下資本回収の機会均等）",
+        standard: "特別決議（309条2項2号）＋他株主の**売主追加請求権**（160条3項）",
+        note: "市場価格以下（161条）・相続人等（162条）で除外されるのは160条2・3項（通知・追加請求）のみ。原則として160条1項特別決議・4項議決権制限は適用。461条確認必須。",
+        revised: true
+      },
+      {
+        id: 24,
+        category: "株式・株券",
+        article: "171条・171条の3・172条",
+        title: "全部取得条項付種類株式",
+        purpose: "事業再生・完全子会社化の機動性 vs 少数株主保護",
+        standard: "特別決議＋差止請求（171条の3：**法令・定款違反**）＋価格決定申立て（172条）",
+        note: "171条の3の差止事由に「著しく不公正」は含まれない点に注意。",
+        revised: false
+      },
+      {
+        id: 25,
+        category: "株式・株券",
+        article: "179条〜179条の7・846条の2",
+        title: "特別支配株主の株式等売渡請求",
+        purpose: "議決権90%以上保有時の迅速な完全子会社化 vs 少数株主保護",
+        standard: "差止め（179条の7：法令違反・**対価が著しく不当**）／無効の訴え（846条の2：6箇月・非公開1年）",
+        note: "対象会社の株主総会決議は不要（取締役会承認：179条の3）。",
+        revised: false
+      },
+      {
+        id: 26,
+        category: "株式・株券",
+        article: "180条・182条の3・182条の4",
+        title: "株式併合（スクイーズアウト）",
+        purpose: "株式管理コスト削減・完全子会社化 vs 端数化株主の保護",
+        standard: "特別決議＋差止請求（182条の3：法令・定款違反）＋反対株主の**株式買取請求権**（182条の4）",
+        note: "事前・事後開示書面の備置き（182条の2・6）も手続要件。",
+        revised: false
+      },
+      {
+        id: 27,
+        category: "株式・株券",
+        article: "215条",
+        title: "株券の発行・株券の効力発生時期",
+        purpose: "会社の手元にある段階での盗難・差押えにより、株主が不当に権利を失うことを防止",
+        standard: "法定形式を備えた文書を**株主に交付した時**に初めて株券となる（**交付時説**：最判昭40.11.16）",
+        note: "作成後・交付前の文書は株券ではないため、**善意取得（131条2項）も差押えも成立しない**。非公開会社は株主の請求があるまで不発行可（215条4項）。",
+        revised: false
+      },
+      {
+        id: 28,
+        category: "株式・株券",
+        article: "219条1項",
+        title: "株券の提出に関する公告等",
+        purpose: "内容変更・消滅後の旧株券の流通による取引安全の侵害防止と、株主・質権者の権利保全",
+        standard: "株式併合・合併等では、**当該行為の効力が生ずる日の1箇月前まで**に公告＋株主・登録株式質権者へ各別通知",
+        note: "対象株式の全部につき株券未発行なら不要（1項ただし書）。不提出でも行為自体の効力は生じ、会社は新株券・対価の交付を拒める（220条等）。",
+        revised: true
+      },
+      {
+        id: 29,
+        category: "株式・株券",
+        article: "221条〜233条",
+        title: "株券喪失登録制度",
+        purpose: "株券を喪失した株主の救済（再発行）と、正当な所持人・取引の安全との調和",
+        standard: "登録日の翌日から**1年経過で株券無効**（228条1項）／登録中は名義書換停止（230条1項）／所持人は1年以内に**抹消申請**可（225条）",
+        note: "登録期間中でも**善意取得（131条2項）自体は阻止されない**。株券発行の定款廃止時は効力発生日に喪失登録を抹消（227条）。**233条**により非訟事件手続法第4編（公示催告手続）は株券に不適用。",
+        revised: true
+      },
+      {
+        id: 30,
+        category: "株式・株券",
+        article: "908条1項・2項（反対解釈含む）",
+        title: "商業登記の効力（消極的・積極的公示力・不実登記）",
+        purpose: "商業登記の公示機能への信頼保護（取引安全）と会社の取引上の便宜との調和",
+        standard: "**1項前段（消極的公示力）**：登記前は善意の第三者に対抗不可（**反対解釈**：悪意の第三者には登記前でも対抗可）／**1項後段（積極的公示力）**：登記後は正当な事由ない限り善意の第三者にも対抗可／**2項（不実登記）**：故意・過失で不実登記した者は善意の第三者に対抗不可",
+        note: "就任登記を承諾した者には908条2項類推で429条1項責任あり。退任登記未了の元取締役は明示的承諾等の特段の事情なき限り類推なし（最判昭62.4.16）。※2項の「善意」に重過失を含むかは要テキスト確認。",
+        revised: true
+      },
+
+      // ■分野4：株主総会（10問）
+      {
+        id: 31,
+        category: "株主総会",
+        article: "296条3項・298条・299条",
+        title: "招集手続の瑕疵・全員出席総会",
+        purpose: "株主に出席と準備の機会を保障する",
+        standard: "招集権限なき者の招集＝**不存在**／一部通知漏れ＝**取消し**（全員出席＋同意なら治癒・有効）",
+        note: "招集通知漏れが著しく広範・悪質な場合は不存在（830条1項）になり得る。",
+        revised: false
+      },
+      {
+        id: 32,
+        category: "株主総会",
+        article: "297条1項・4項",
+        title: "少数株主による招集請求",
+        purpose: "取締役が招集を怠る場合の少数株主による経営監督",
+        standard: "3%以上（公開6箇月）＋遅滞なく招集されない等なら裁判所許可で自ら招集（**権利濫用**なき限り許可）",
+        note: "定款で3%・6箇月を下回る緩和は可能（加重は不可）。",
+        revised: false
+      },
+      {
+        id: 33,
+        category: "株主総会",
+        article: "303条・304条・305条",
+        title: "株主提案権（議題・議案・要領通知）",
+        purpose: "株主の積極的な経営参加・総会の活性化",
+        standard: "取締役会設置会社の303・305条＝**1%又は300個（公開6箇月・8週間前）**／非設置会社・304条＝単独株主権（304条は当日可）",
+        note: "令和元年改正により305条4項に「10議案の上限規制」あり。",
+        revised: true
+      },
+      {
+        id: 34,
+        category: "株主総会",
+        article: "308条1項ただし書・規則67条",
+        title: "相互保有株式の議決権制限",
+        purpose: "会社支配の歪曲・資本空洞化の防止",
+        standard: "総株主の議決権の**4分の1以上**を実質的に保有されている会社は議決権なし",
+        note: "親会社・子会社合算で1/4以上かも判定。自己株式は308条2項で議決権なし。",
+        revised: false
+      },
+      {
+        id: 35,
+        category: "株主総会",
+        article: "310条1項",
+        title: "代理人資格の定款制限（2階建て）",
+        purpose: "出席困難な株主の機会保障 vs 第三者による議事攪乱防止",
+        standard: "①**合理的な理由による相当な程度の制限**として原則有効 → ②法人株主の使用人は本人と異ならず**不適用**",
+        note: "論点①（有効）と論点②（不適用）は必ず段落を分けて小結論を書く。",
+        revised: false
+      },
+      {
+        id: 36,
+        category: "株主総会",
+        article: "313条1項〜3項",
+        title: "議決権の不統一行使",
+        purpose: "信託受託者・名義株主など他人のため保有する者の便宜",
+        standard: "**他人のために株式を有するものでない**ときは、会社は不統一行使を拒絶可（3項）",
+        note: "取締役会設置会社では3日前までの事前通知＋理由開示が必要（2項）。",
+        revised: true
+      },
+      {
+        id: 37,
+        category: "株主総会",
+        article: "314条・施行規則71条",
+        title: "取締役等の説明義務と免除事由",
+        purpose: "株主が賛否を合理的に判断する情報提供 vs 議事の円滑・会社利益",
+        standard: "**平均的な株主が賛否を合理的に判断できる程度の客観的な説明**／ただし書・施行規則71条1〜4号（調査必要・権利侵害・繰返し・その他正当な理由）",
+        note: "361条1項（お手盛り防止）と絡む一任議案では算定基準・総額見込みの説明要。「慣例なし」は4号不該当。",
+        revised: false
+      },
+      {
+        id: 38,
+        category: "株主総会",
+        article: "315条1項（・314条）",
+        title: "議長の議事整理権と質疑打切り",
+        purpose: "議事の円滑な進行（315条1項） vs 質疑応答の機会保障（314条）",
+        standard: "議長の裁量行使が**相当性を欠く**ときは権限逸脱として違法（831条1項1号）",
+        note: "退場命令（2項）は不要なら引用しない。非役員議長への330条流用に注意。",
+        revised: false
+      },
+      {
+        id: 39,
+        category: "株主総会",
+        article: "322条1項",
+        title: "種類株主総会の決議",
+        purpose: "種類株主の経済的・支配的利益の保護",
+        standard: "「損害を及ぼすおそれ」＝種類株主に不利益が生ずる**抽象的な可能性**で足りる",
+        note: "決議を欠くと行為の効力が生じない。定款で不要とできる事項あり（2項）。",
+        revised: false
+      },
+      {
+        id: 40,
+        category: "株主総会",
+        article: "831条1項1〜3号・2項",
+        title: "株主総会決議取消しの訴え・裁量棄却",
+        purpose: "手続の公正確保と早期の法的安定性（3箇月以内）",
+        standard: "1号（手続・方法違反・著しく不公正）／2号（内容定款違反）／3号（特別利害関係人・著しく不当）／2項（**重大でなく、かつ影響なし**）",
+        note: "2項の裁量棄却は1号の「法令・定款違反」のみ対象。「著しく不公正」・2号・3号は対象外。",
+        revised: false
+      },
+
+      // ■分野5：取締役・取締役会（13問）
+      {
+        id: 41,
+        category: "取締役・取締役会",
+        article: "330条・355条（民法644条）",
+        title: "善管注意義務・経営判断原則",
+        purpose: "誠実な経営遂行 vs 萎縮効果の防止（経営の機動性）",
+        standard: "①前提事実の認識に**不注意な誤り**がなく、②判断の過程・内容が**著しく不合理**でない限り義務違反なし",
+        note: "法令違反行為には経営判断原則は適用されない（裁量の枠外）。",
+        revised: false
+      },
+      {
+        id: 42,
+        category: "取締役・取締役会",
+        article: "339条1項・2項",
+        title: "取締役の解任と「正当な理由」",
+        purpose: "株主による機動的な経営陣交代（1項） vs 任期満了までの報酬期待保護（2項）",
+        standard: "「正当な理由」＝職務執行の障害・著しい経営能力欠如など、**職務執行を委ねるのが不適当な客観的事情**",
+        note: "単なる株主との意見対立・主観的な信頼関係喪失だけは原則不該当。",
+        revised: false
+      },
+      {
+        id: 43,
+        category: "取締役・取締役会",
+        article: "341条",
+        title: "役員の選任・解任の定足数（特則）",
+        purpose: "会社経営の根幹たる役員人事に一定の株主意思を反映させる",
+        standard: "普通決議の特則として、定款でも定足数を**議決権の3分の1未満**に引き下げ不可",
+        note: "通常の普通決議（309条1項）は定足数排除可。**会計監査人は対象外**。**監査役・累積投票取締役の解任は特別決議（309条2項7号）**のため341条の対象外。",
+        revised: true
+      },
+      {
+        id: 44,
+        category: "取締役・取締役会",
+        article: "346条1項",
+        title: "権利義務取締役",
+        purpose: "法定・定款員数欠如による会社業務の停滞防止",
+        standard: "任期満了・辞任による退任後も、後任就任まで**なお役員の権利義務を有する**",
+        note: "解任・死亡・欠格事由では生じない点に注意。",
+        revised: false
+      },
+      {
+        id: 45,
+        category: "取締役・取締役会",
+        article: "349条4項・5項",
+        title: "代表権の内部制限・代表権濫用",
+        purpose: "取引の安全保護（4・5項） vs 会社利益保護",
+        standard: "内部制限は**善意の第三者**に対抗不可（5項）／代表権濫用は相手方が**悪意又は有過失**なら**無権代理行為とみなされ会社に効力を生じない（追認可）**（改正民法107条類推）",
+        note: "362条4項違反（法律上の制限）は5項直接適用ではなく民法93条1項ただし書類推（無効）。",
+        revised: true
+      },
+      {
+        id: 46,
+        category: "取締役・取締役会",
+        article: "354条",
+        title: "表見代表取締役",
+        purpose: "外観を信頼した取引相手方の保護（権利外観法理）",
+        standard: "①名称付与（会社帰責）、②代表権あると認めるべき名称、③相手方の**善意**（判例：＋無重過失）",
+        note: "平社員など非取締役への付与は354条類推適用の論点。",
+        revised: false
+      },
+      {
+        id: 47,
+        category: "取締役・取締役会",
+        article: "356条1項1号・365条1項・423条2項",
+        title: "競業取引規制と損害額推定",
+        purpose: "会社の企業秘密・取引先（営業上の機会）の奪取防止",
+        standard: "「事業の部類に属する取引」＝目的物・市場が**競合する取引**／取締役・第三者の得た利益額を損害額と推定（423条2項）",
+        note: "無承認でも取引自体は有効（取引安全優先）。",
+        revised: false
+      },
+      {
+        id: 48,
+        category: "取締役・取締役会",
+        article: "356条1項2号・3号・365条1項",
+        title: "利益相反取引（直接・間接）と効力",
+        purpose: "取締役が自己・第三者の利益を図り会社利益を犠牲にすることの防止",
+        standard: "無承認の直接取引＝原則無効（転得者は悪意で対抗可）／間接取引＝相手方が**悪意**の場合に限り無効（相対的無効）",
+        note: "3号（例：会社が取締役の債務を保証）は取引安全への配慮が強い。",
+        revised: false
+      },
+      {
+        id: 49,
+        category: "取締役・取締役会",
+        article: "360条1項・3項",
+        title: "株主による違法行為差止請求",
+        purpose: "違法行為による会社損害の未然防止",
+        standard: "6箇月保有（公開）＋法令定款違反＋**著しい損害**のおそれ（監査役設置会社等は**回復することができない損害**：3項）",
+        note: "監督機関がある会社（監査役・監査等・指名委設置）では3項で要件加重。",
+        revised: false
+      },
+      {
+        id: 50,
+        category: "取締役・取締役会",
+        article: "361条1項",
+        title: "取締役の報酬等（退職慰労金・減額）",
+        purpose: "取締役自身によるお手盛りの防止",
+        standard: "退職慰労金一任は**一定の基準（内規）**があり推知可能なら有効／確定報酬の事後減額は本人の同意なき限り原則不可",
+        note: "令和元年改正で361条7項（報酬決定方針の決定義務）新設。",
+        revised: false
+      },
+      {
+        id: 51,
+        category: "取締役・取締役会",
+        article: "362条4項1号・2号",
+        title: "重要な財産の処分・多額の借財",
+        purpose: "取締役会の慎重な合議による会社保護 vs 取引の安全",
+        standard: "価額・総資産割合・保有目的・態様等を**総合考慮**／決議欠如の取引は原則有効、相手方が**悪意又は有過失**なら無効",
+        note: "悪意・有過失の立証責任は会社側（民法93条1項ただし書類推）。",
+        revised: false
+      },
+      {
+        id: 52,
+        category: "取締役・取締役会",
+        article: "366条・368条・369条1項・2項",
+        title: "取締役会決議の瑕疵・特別利害関係",
+        purpose: "公正かつ慎重な合議の確保",
+        standard: "招集通知漏れ＝原則無効（影響なき特段の事情で有効）／特別利害関係＝**忠実義務の誠実な履行を期待できない個人的利害**",
+        note: "代取解職決議の当該代取は特別利害関係人。取締役会に取消しの訴えはなく無効主張。",
+        revised: false
+      },
+      {
+        id: 53,
+        category: "取締役・取締役会",
+        article: "370条",
+        title: "取締役会決議の省略（書面決議）",
+        purpose: "取締役会運営の機動化・簡素化 vs 実質的合議の確保",
+        standard: "①**定款の定め**＋②議決に加わることができる取締役の**全員の書面・電磁的同意**＋③**監査役の異議なし**",
+        note: "3要件が1つでも欠けると無効。株主総会の書面決議（319条：定款の定め不要）との違いに注意。",
+        revised: false
+      },
+
+      // ■分野6：監査役・委員会（7問）
+      {
+        id: 54,
+        category: "監査役・委員会",
+        article: "362条2項2号・4項6号・363条2項",
+        title: "監視義務・内部統制システム構築義務",
+        purpose: "代表取締役の独断専行防止と違法行為の抑止",
+        standard: "監視義務は上程事項に限らず**業務執行全般**に及ぶ／内部統制は**通常想定される不正を防止し得る体制**構築義務",
+        note: "大会社は内部統制基本方針の決定義務あり（362条5項）。平取締役の責任の頻出論点。",
+        revised: false
+      },
+      {
+        id: 55,
+        category: "監査役・委員会",
+        article: "381条1項・2項・382条",
+        title: "監査役の業務監査権限・報告義務",
+        purpose: "取締役の職務執行の適法性監査によるガバナンス確保",
+        standard: "業務監査は原則**適法性監査**（著しく不当で善管注意義務違反となる場合のみ妥当性にも及ぶ）",
+        note: "非公開会社は定款で会計監査限定可（389条1項）。子会社調査権は381条3項。",
+        revised: false
+      },
+      {
+        id: 56,
+        category: "監査役・委員会",
+        article: "385条・386条・388条",
+        title: "監査役の差止め・会社代表・費用請求",
+        purpose: "監査役の実効的な違法是正と職務の独立性確保",
+        standard: "差止め（385条：著しい損害）／対取締役訴訟の会社代表（386条）／費用請求は会社が**職務の執行について生じたものでないこと（前払時は必要でないこと）を証明しない限り**拒絶不可（388条）",
+        note: "388条は立証責任が会社側にある点が監査役の萎縮防止の核心。",
+        revised: true
+      },
+      {
+        id: 57,
+        category: "監査役・委員会",
+        article: "389条1項〜5項",
+        title: "会計監査限定監査役の権限と責任",
+        purpose: "非公開会社の機関設計の簡素化・コスト削減 vs 計算書類の適正性確保",
+        standard: "非公開会社（監査役会・会計監査人設置会社除く）は定款で**会計に関するものに限定**可（1項）／会計帳簿の信頼性欠如が明らかでなくとも、**帳簿と計算書類等の合致確認のみでは足りず**、資産の重要性・不正リスク・内部管理体制等に応じ基礎資料を確認する善管注意義務を負い得る（最判令3.7.19）",
+        note: "公認会計士資格の有無で善管注意義務の水準自体は変わらない点も最判令3.7.19の重要判示。",
+        revised: true
+      },
+      {
+        id: 58,
+        category: "監査役・委員会",
+        article: "396条1項・398条・344条・345条5項",
+        title: "会計監査人の権限と意見陳述権",
+        purpose: "職業的専門家による計算書類の適正性担保",
+        standard: "選解任・不再任で意見陳述可（**345条5項**）／計算書類の適法性につき監査役と意見が異なる場合も出席陳述可（398条）",
+        note: "選解任議案の決定権は監査役（会）にある（344条1項）。※345条4項は会計参与、会計監査人は**5項**。",
+        revised: true
+      },
+      {
+        id: 59,
+        category: "監査役・委員会",
+        article: "399条の13第5項・6項",
+        title: "監査等委員会設置会社の業務執行委任",
+        purpose: "モニタリング・モデルによる経営迅速化と監督強化",
+        standard: "取締役過半数が社外取締役（5項）又は定款定め（6項）があれば、**重要な業務執行の決定**を取締役に委任可",
+        note: "6項の定款定めがあると特別取締役（373条）は置けない。",
+        revised: false
+      },
+      {
+        id: 60,
+        category: "監査役・委員会",
+        article: "416条4項・418条・420条",
+        title: "指名委員会等設置会社の権限分配",
+        purpose: "業務執行と監督の完全分離（迅速化と厳格化）",
+        standard: "法定専決事項を除き、業務執行の決定を大幅に**執行役へ委任**可能（416条4項）",
+        note: "代表執行役（420条）が代表。3委員会は各3名以上・過半数が社外取締役（400条）。",
+        revised: false
+      },
+
+      // ■分野7：役員責任・代表訴訟（8問）
+      {
+        id: 61,
+        category: "役員責任・代表訴訟",
+        article: "423条1項・3項",
+        title: "対会社任務懈怠責任・利益相反の推定",
+        purpose: "職務執行の適正化と会社損害の回復",
+        standard: "1項（任務懈怠＋過失＋損害＋因果関係）／3項（利益相反による損害発生で実行・決定・賛成取締役の**任務懈怠を推定**）",
+        note: "3項は「任務懈怠」の推定。過失の反証可（ただし自己のための直接取引は428条）。",
+        revised: false
+      },
+      {
+        id: 62,
+        category: "役員責任・代表訴訟",
+        article: "424条・425条〜427条",
+        title: "責任の免除・一部免除・責任限定契約",
+        purpose: "責任の厳格性と有能な人材確保・萎縮防止の調和",
+        standard: "全額免除＝総株主の同意（424条）／一部免除＝**善意かつ無重過失**＋最低責任限度額超過部分（425〜427条）",
+        note: "責任限定契約（427条）の対象は非業務執行取締役・監査役等（業務執行取締役は不可）。",
+        revised: false
+      },
+      {
+        id: 63,
+        category: "役員責任・代表訴訟",
+        article: "428条1項・2項",
+        title: "自己のための直接利益相反取引の特則",
+        purpose: "自己の利益を図る直接取引の高度の危険性への厳格規律",
+        standard: "責めに帰することができない事由による免責不可（**無過失責任**：1項）＋一部免除規定（425〜427条）**適用なし**（2項）",
+        note: "第三者のための直接取引・間接取引には適用されない点が最頻出の引っ掛け。",
+        revised: false
+      },
+      {
+        id: 64,
+        category: "役員責任・代表訴訟",
+        article: "429条1項",
+        title: "役員等の対第三者損害賠償責任",
+        purpose: "株式会社の経済的重要性に鑑みた第三者保護（法定責任）",
+        standard: "対会社任務懈怠につき**悪意又は重過失**＋損害＋相当因果関係（直接・間接損害の両方を含む）",
+        note: "名目取締役も監視義務違反の重過失あり得る。退任登記未了の退任取締役は908条2項類推の論点。",
+        revised: false
+      },
+      {
+        id: 65,
+        category: "役員責任・代表訴訟",
+        article: "430条",
+        title: "役員等の連帯責任",
+        purpose: "会社・第三者に対する損害賠償の実効的確保",
+        standard: "複数の役員等が会社・第三者に損害賠償責任を負うときは**連帯債務者**とする",
+        note: "複数取締役の423条1項・429条1項責任を認めた締めに忘れず引用。",
+        revised: false
+      },
+      {
+        id: 66,
+        category: "役員責任・代表訴訟",
+        article: "430条の2・430条の3",
+        title: "会社補償契約・D&O保険",
+        purpose: "有能な役員確保・適切なリスクテイク vs お手盛り防止",
+        standard: "補償契約（430条の2：賠償金等は**善意無重過失**）／D&O保険（430条の3）／**いずれも利益相反規制（356条1項・365条2項）は不適用**（430条の2第6項・430条の3第2項）",
+        note: "令和元年改正の定番ひっかけ。両契約とも利益相反規制・423条3項推定は不適用だが、総会［取締役会］決議が必要で特別利害関係（369条2項）は適用され得る。",
+        revised: true
+      },
+      {
+        id: 67,
+        category: "役員責任・代表訴訟",
+        article: "847条1項・3項・5項",
+        title: "株主代表訴訟",
+        purpose: "取締役間のなれ合いによる責任追及の懈怠防止",
+        standard: "6箇月保有（公開）＋提訴請求から**60日不提訴**（回復できない損害のおそれなら即時可：5項）／不正目的・損害なしは除外",
+        note: "単独株主権。株式交換等で株主資格喪失時は旧株主代表訴訟（847条の2）の余地。",
+        revised: false
+      },
+      {
+        id: 68,
+        category: "役員責任・代表訴訟",
+        article: "847条の3",
+        title: "多重代表訴訟（特定責任追及の訴え）",
+        purpose: "企業集団における親会社株主による重要子会社役員の監督",
+        standard: "最終完全親会社等の**1%以上**（公開6箇月）＋子会社株式帳簿価額が親会社総資産の**5分の1超**＋親会社にも損害",
+        note: "少数株主権（1%）。完全子会社等に限定（99%保有の連結子会社は不可）。",
+        revised: false
+      },
+
+      // ■分野8：資金調達（14問）
+      {
+        id: 69,
+        category: "資金調達",
+        article: "199条2項・3項・201条1項",
+        title: "募集株式の発行権限・有利発行",
+        purpose: "公開会社の機動的資金調達 vs 既存株主の経済的利益保護",
+        standard: "「特に有利な金額」＝**公正な発行価額より特に低い価額**（特別決議＋理由説明必須：199条3項）",
+        note: "非公開会社は有利発行でなくても原則特別決議（199条2項）。",
+        revised: false
+      },
+      {
+        id: 70,
+        category: "資金調達",
+        article: "200条1項〜4項",
+        title: "募集株式の募集事項決定の委任",
+        purpose: "非公開会社・有利発行での機動的な資金調達 vs 既存株主の希薄化・利益保護",
+        standard: "総会特別決議で①募集株式数の**上限**、②払込金額の**下限**を定め委任可（払込期日・期間末日が**1年以内**：3項）",
+        note: "有利発行時は理由説明義務（2項）。譲渡制限種類株式の委任では原則種類株主総会決議要（4項）。239条の株式版。",
+        revised: false
+      },
+      {
+        id: 71,
+        category: "資金調達",
+        article: "206条の2第1項・4項",
+        title: "支配株主の異動を伴う募集株式発行",
+        purpose: "取締役会決議のみによる支配権移転からの既存株主保護",
+        standard: "引受人が議決権過半数超となる場合、2週間前通知・公告し、**10分の1以上**の反対通知で株主総会**普通決議**要",
+        note: "有利発行（特別決議）と異なり「普通決議」。財産状況著しく悪化時は例外あり。",
+        revised: false
+      },
+      {
+        id: 72,
+        category: "資金調達",
+        article: "209条1項（・2項・3項）",
+        title: "募集株式の株主となる時期",
+        purpose: "払込期日方式の画一的処理と、払込期間方式の迅速な資金活用・柔軟性の両立",
+        standard: "払込期日指定＝**当該期日**（1号）／払込期間指定＝**出資の履行をした日**（2号）",
+        note: "期日前に入金しても期日まで株主にならず申込証拠金扱い。出資不履行で失権（208条5項）。仮装払込み時は支払義務履行まで権利行使不可（209条2・3項）。",
+        revised: false
+      },
+      {
+        id: 73,
+        category: "資金調達",
+        article: "210条1号・2号",
+        title: "募集株式発行の差止め（主要目的ルール）",
+        purpose: "違法・不公正発行による持株比率低下・希薄化の事前防止",
+        standard: "1号（法令・定款違反）／2号（著しく不公正な方法）＝**支配権の維持・確保を主要な目的**とする場合",
+        note: "真摯な資金調達目的があれば、結果として持株比率が変動しても原則適法。",
+        revised: false
+      },
+      {
+        id: 74,
+        category: "資金調達",
+        article: "212条1項1号",
+        title: "不公正な払込金額での引受人の責任",
+        purpose: "資本充実と既存株主の経済的利益の事後的回復",
+        standard: "取締役と**通じて著しく不公正な払込金額**で引き受けた者は、公正な価額との差額を会社に支払義務",
+        note: "特別決議による有利発行手続を経た場合は原則責任なし（説明虚偽等の例外あり）。",
+        revised: false
+      },
+      {
+        id: 75,
+        category: "資金調達",
+        article: "213条の2・213条の3",
+        title: "募集株式における仮装払込みの責任",
+        purpose: "資本充実の原則・既存株主及び債権者の保護",
+        standard: "仮装引受人は**全額支払義務**（無過失・総株主の同意で免除可）／関与取締役は過失責任",
+        note: "支払まで株主権行使不可（209条2項）。悪意・重過失ない譲受人は可（3項）。",
+        revised: false
+      },
+      {
+        id: 76,
+        category: "資金調達",
+        article: "236条1項",
+        title: "新株予約権の内容",
+        purpose: "将来株式へ転換され既存株主の利益に影響する権利内容を法定・明確化し予測可能性を確保",
+        standard: "目的株式の数（算定方法）・**行使価額**・**行使期間**・譲渡制限・取得条項等を内容として決定（1項各号）",
+        note: "買収防衛策として**差別的行使条件・取得条項**を付す場合の適法性（109条1項・247条）の前提となる条文。",
+        revised: false
+      },
+      {
+        id: 77,
+        category: "資金調達",
+        article: "238条・247条2号（277条）",
+        title: "買収防衛策（新株予約権無償割当て）",
+        purpose: "企業価値・株主共同の利益確保 vs 株主平等原則・経営陣保身防止",
+        standard: "①総会特別決議等による**株主意思の確認**＋②企業価値・株主共同の利益のため**必要かつ相当**なら適法（247条類推）",
+        note: "差別的行使条件付新株予約権無償割当ての判断枠組み（ブルドックソース事件）。",
+        revised: false
+      },
+      {
+        id: 78,
+        category: "資金調達",
+        article: "239条1項〜4項",
+        title: "募集新株予約権の募集事項決定の委任",
+        purpose: "機動的な発行（ストックオプション等）の要請 vs 既存株主の希薄化・利益保護",
+        standard: "総会特別決議で①内容・数の**上限**、②無償の旨／払込金額の**下限**を定め委任可（割当日**1年以内**：3項）",
+        note: "有利発行時は理由説明義務（2項）。譲渡制限種類株式目的の場合は原則種類株主総会決議要（4項）。200条と対比。",
+        revised: false
+      },
+      {
+        id: 79,
+        category: "資金調達",
+        article: "247条1号・2号",
+        title: "新株予約権発行の差止め",
+        purpose: "事後の無効主張が厳格に制限される（828条1項4号）ため、持株比率低下・希薄化を事前阻止",
+        standard: "株主の不利益のおそれ＋1号（**法令・定款違反**）又は2号（**著しく不公正な方法**＝**主要目的ルール**）",
+        note: "新株予約権無償割当て（277条）には明文の差止規定がないが、**247条の類推適用**が認められる。",
+        revised: false
+      },
+      {
+        id: 80,
+        category: "資金調達",
+        article: "828条1項2号・3号・829条1号",
+        title: "新株発行無効・自己株式処分無効・不存在確認の訴え",
+        purpose: "株式流通の取引安全と多数の利害関係人間の法的安定性（画一的処理・将来効）",
+        standard: "無効原因は**重大な法令・定款違反**に限定（公開会社の取締役会決議欠如・有利発行決議欠如・不公正発行は原則無効原因でない／非公開の特別決議欠如・仮処分違反は無効）",
+        note: "**2号＝新株発行、3号＝自己株式処分**（公開6箇月・非公開1年）。発行の実体すらない場合は不存在確認（829条1号・期間制限なし）。原告適格は株主等のみで債権者不可（2項2・3号）。",
+        revised: false
+      },
+      {
+        id: 81,
+        category: "資金調達",
+        article: "828条1項4号・2項4号",
+        title: "新株予約権発行無効の訴え",
+        purpose: "新株予約権・行使後株式をめぐる取引安全と法的安定性",
+        standard: "新株発行無効（2号）と同様、無効原因は重大な法令・定款違反に限定（非公開の特別決議欠如・仮処分違反は無効）",
+        note: "原告適格に「新株予約権者」も含まれる（2項4号）。公開6箇月・非公開1年。",
+        revised: false
+      },
+      {
+        id: 82,
+        category: "資金調達",
+        article: "702条・705条・716条",
+        title: "社債管理者・社債権者集会",
+        purpose: "多数・小口社債権者の利益保護と団体的権利行使",
+        standard: "1億円未満かつ50口以上なら原則設置義務（702条）／**弁済受領その他一切の裁判上・裁判外の行為権限**（705条）／法定事項・利害関係事項の決議（716条）",
+        note: "公平誠実・善管注意義務（704条）。令和元年改正で「社債管理補助者」（714条の2）が新設。",
+        revised: true
+      },
+
+      // ■分野9：計算・配当（8問）
+      {
+        id: 83,
+        category: "計算・配当",
+        article: "433条1項・2項（特に2項3号）",
+        title: "会計帳簿閲覧等請求権",
+        purpose: "株主による経理監視・情報収集 vs 営業秘密保護・濫用防止",
+        standard: "3%以上＋理由明示／「実質的競争関係」（2項3号）は**客観的要件**であり請求株主の主観的害意は不要",
+        note: "拒絶事由の立証責任は会社側。親会社社員の子会社閲覧は裁判所許可要（3・4項）。",
+        revised: false
+      },
+      {
+        id: 84,
+        category: "計算・配当",
+        article: "438条2項・439条",
+        title: "計算書類の承認と取締役会承認特則",
+        purpose: "株主による決算承認（原則） vs 会計監査人による適正意見時の迅速な決算確定",
+        standard: "原則は定時総会の承認（438条2項）／**会計監査人設置会社**で法令・定款適合要件（**会社計算規則135条**：無限定適正意見等）を満たせば**取締役会承認で確定**し総会は報告のみ（439条）",
+        note: "委任先は会社法施行規則ではなく**会社計算規則135条**。439条の特則は「計算書類」のみで事業報告には不適用。",
+        revised: true
+      },
+      {
+        id: 85,
+        category: "計算・配当",
+        article: "442条3項",
+        title: "計算書類等の閲覧・謄写請求権",
+        purpose: "株主・会社債権者の情報アクセス保障",
+        standard: "**単独株主権**かつ債権者にも認められ、理由の明示も拒絶事由も不要",
+        note: "会計帳簿（433条：3%＋理由明示＋拒絶事由）との対比が定番。",
+        revised: false
+      },
+      {
+        id: 86,
+        category: "計算・配当",
+        article: "447条・448条・449条",
+        title: "資本金・準備金の減少と債権者保護",
+        purpose: "会社債権者の責任財産（担保）の流出防止",
+        standard: "**資本金減少（447条）＝原則特別決議**（定時総会での欠損填補は普通決議：309条2項9号）／**準備金減少（448条）＝原則普通決議**＋**債権者異議手続**（449条：官報公告＋個別催告、1箇月以上）",
+        note: "無効の訴え（828条1項5号）は資本金減少のみで、準備金減少にはない点に注意。",
+        revised: true
+      },
+      {
+        id: 87,
+        category: "計算・配当",
+        article: "454条・459条1項",
+        title: "剰余金配当の決定機関",
+        purpose: "配当による財産流出の株主統制 vs 機動的な資本政策",
+        standard: "原則は総会普通決議（454条1項）／会計監査人設置＋監査役会等＋任期1年＋定款規定で**取締役会決定可**（459条1項）",
+        note: "年1回の中間配当（金銭のみ）なら定款で取締役会可（454条5項）。",
+        revised: false
+      },
+      {
+        id: 88,
+        category: "計算・配当",
+        article: "461条1項・462条1〜3項",
+        title: "財源規制と違法配当の責任",
+        purpose: "会社債権者の保護（会社財産の維持）",
+        standard: "効力発生日の分配可能額超過時は、株主＋業務執行者等が**交付額全額**を連帯支払義務（業務執行者等は過失免責あり）",
+        note: "責任額は超過額ではなく「交付額全額」。免除は分配可能額を限度に総株主の同意。",
+        revised: false
+      },
+      {
+        id: 89,
+        category: "計算・配当",
+        article: "463条1項・2項",
+        title: "善意株主への求償制限・債権者直接請求",
+        purpose: "善意株主の保護 vs 債権者の実効的救済",
+        standard: "業務執行者等は**善意の株主**に対し求償不可（1項）／会社債権者は株主へ債権額限度で直接請求可（2項）",
+        note: "悪意の株主には求償可。",
+        revised: false
+      },
+      {
+        id: 90,
+        category: "計算・配当",
+        article: "465条1項・2項",
+        title: "期末における欠損填補責任",
+        purpose: "期中配当・自己株取得後の業績悪化による債権者侵害防止",
+        standard: "期末計算書類確定時に欠損が生じた場合、業務執行者は**欠損額（交付額上限）**を支払義務（無過失証明で免責）",
+        note: "定時総会（439条前段時は取締役会）で定めた期末配当等は除外（1項10号イ）。株主は責任を負わない。",
+        revised: true
+      },
+
+      // ■分野10：組織再編・解散（10問）
+      {
+        id: 91,
+        category: "組織再編・解散",
+        article: "22条1項",
+        title: "商号続用譲受会社の責任",
+        purpose: "商号続用による営業主体同一の外観信頼保護・詐害防止",
+        standard: "商号そのものでなくても、営業主体を表示する**屋号・名称**を続用し誤認の外観があれば**類推適用**",
+        note: "遅滞なく免責登記または通知をすれば免責（22条2項）。",
+        revised: false
+      },
+      {
+        id: 92,
+        category: "組織再編・解散",
+        article: "23条の2",
+        title: "詐害事業譲渡における残存債権者の直接請求",
+        purpose: "債務のみ残し優良事業を移転する濫用からの残存債権者保護",
+        standard: "残存債権者を害することを知って事業譲渡した場合、譲受会社へ**承継財産の価額を限度**に直接履行請求可（譲受会社が善意なら免責）",
+        note: "知った時から2年・効力発生日から10年で消滅（23条の2第2項）。",
+        revised: false
+      },
+      {
+        id: 93,
+        category: "組織再編・解散",
+        article: "467条1項1号・2号（21条）",
+        title: "「事業の譲渡」の意義・決議欠如の効力",
+        purpose: "会社の基礎的変更における株主の重大な利害の保護",
+        standard: "「事業」＝**有機的一体として機能する財産**＋競業避止義務（21条）を伴う営業活動の承継／決議欠如は**無効**",
+        note: "「重要な一部」（2号）は総資産の**5分の1以下**は一律除外（ただし書）。5分の1超の場合に質的基準と併せて判断。決議欠如は善意相手方にも無効。",
+        revised: true
+      },
+      {
+        id: 94,
+        category: "組織再編・解散",
+        article: "759条4項・6項・764条4項・6項",
+        title: "詐害的会社分割における残存債権者の直接請求",
+        purpose: "不採算債務のみ残す濫用的な会社分割から、異議手続の機会がなかった残存債権者を迅速救済",
+        standard: "分割会社の**詐害の認識**がある場合、承継・設立会社へ**承継財産の価額を限度**に直接履行請求可",
+        note: "**吸収分割（759条4項ただし書）は承継会社の善意免責あり、新設分割（764条4項）はなし**。知った時から2年・効力発生日から10年で消滅（759条6項・764条6項）。破産手続開始決定等で行使不可（7項）。",
+        revised: true
+      },
+      {
+        id: 95,
+        category: "組織再編・解散",
+        article: "784条の2・796条の2・805条の2",
+        title: "組織再編の差止請求権",
+        purpose: "違法・不当な組織再編の事前阻止（事後無効の困難さ補完）",
+        standard: "①法令・定款違反、又は②**略式組織再編**で対価が**著しく不当**＋不利益のおそれ",
+        note: "差止請求自体が不可なのは**存続・承継・完全親会社側の簡易組織再編**（796条の2ただし書）。新設分割等（805条の2）には略式がなく法令・定款違反のみ。",
+        revised: true
+      },
+      {
+        id: 96,
+        category: "組織再編・解散",
+        article: "785条1項・797条1項・806条1項",
+        title: "組織再編における反対株主の株式買取請求権",
+        purpose: "多数決による機動的な組織再編の実現 vs 反対株主の投下資本回収の保障",
+        standard: "事前反対通知＋総会反対により**公正な価格**で買取請求可（シナジーあり＝**適正分配を含む価格**／なし＝**ナカリセバ価格**）",
+        note: "3条文の対応：785条＝吸収型の消滅・分割・完全子会社／797条＝吸収型の存続・承継・完全親会社／806条＝新設型（株式交付は816条の6）。簡易組織再編の存続会社株主等は原則なし（797条1項ただし書）。",
+        revised: false
+      },
+      {
+        id: 97,
+        category: "組織再編・解散",
+        article: "789条・799条・810条",
+        title: "組織再編における債権者異議手続",
+        purpose: "債務者変更・責任財産変動からの会社債権者保護",
+        standard: "官報公告＋個別催告（1箇月以上）。異議債権者には弁済・担保提供・信託（害するおそれなしなら不要）",
+        note: "ダブル公告で個別催告省略可の場合も、会社分割の**不法行為債権者**への個別催告は省略不可。",
+        revised: false
+      },
+      {
+        id: 98,
+        category: "組織再編・解散",
+        article: "828条1項7〜13号",
+        title: "組織再編（合併〜株式交付）無効の訴え",
+        purpose: "多数の利害関係人が絡む組織再編の法的安定性・将来効",
+        standard: "無効原因は**重大な手続違反**（決議欠如・債権者異議違反等）に限定／原則として**比率の不公正**単独では無効原因にならない",
+        note: "効力発生日から6箇月以内。著しい不公正比率で831条1項3号取消し→決議欠如となる余地あり。",
+        revised: false
+      },
+      {
+        id: 99,
+        category: "組織再編・解散",
+        article: "828条2項6号〜13号",
+        title: "組織変更・組織再編無効の訴えの原告適格",
+        purpose: "組織再編の法的安定性を確保しつつ、重大な利害を有する者に限って無効主張の機会を保障",
+        standard: "①効力発生日の当事会社の**株主等であった者**（金銭対価で資格喪失した者も含む）、②存続・設立会社等の**株主等**、③**破産管財人**、④**承認しなかった債権者**",
+        note: "6号＝組織変更、7・8号＝合併、9・10号＝分割、11・12号＝株式交換・移転、13号＝株式交付（株式交付子会社の株式を譲り渡した者等も含み、債権者は株式交付親会社の債権者に限定）。※各号の細部は要法令基準集確認。",
+        revised: false
+      },
+      {
+        id: 100,
+        category: "組織再編・解散",
+        article: "833条1項",
+        title: "解散の訴え（「やむを得ない事由」）",
+        purpose: "デッドロック等で存続不能な場合の少数株主の最終救済",
+        standard: "10分の1以上＋「やむを得ない事由」（業務執行の著しい困難＋回復できない損害等）。**他の救済手段がない最終手段**に限定",
+        note: "経営の対立だけでは不十分。役員解任や代表訴訟で打開できるなら認められない。",
+        revised: false
+      },
+
+      // ■分野11：商法・金商法（9問）
+      {
+        id: 101,
+        category: "商法・金商法",
+        article: "商法14条（会社法9条）",
+        title: "名板貸人の責任",
+        purpose: "名称使用の外観を信頼した取引相手方の保護（外観法理）",
+        standard: "①名称使用許諾、②営業の同種性、③相手方の**善意かつ無重過失** → 連帯弁済責任",
+        note: "取引的不法行為には適用あり、事実行為の不法行為（交通事故等）には原則適用なし。",
+        revised: false
+      },
+      {
+        id: 102,
+        category: "商法・金商法",
+        article: "商法24条（会社法13条）",
+        title: "表見支配人",
+        purpose: "営業所の長たる名称の外観を信頼した取引相手方の保護",
+        standard: "①主任者たる名称付与、②**支店としての営業所の実態**、③相手方の善意かつ無重過失",
+        note: "裁判上の行為には適用なし。表見代表取締役（会社法354条）との要件差を対比。",
+        revised: false
+      },
+      {
+        id: 103,
+        category: "商法・金商法",
+        article: "商法504条",
+        title: "商行為の代理（非顕名主義）",
+        purpose: "商取引の迅速化・簡便化 vs 代理人と知らなかった相手方の保護",
+        standard: "本人のためにすることを示さなくても**本人に効力帰属**（本文）／相手方が**善意**（過失の有無を問わず）のときは**代理人にも履行請求可**（ただし書）",
+        note: "民法の顕名主義（民法99条・100条）の重要な特則。",
+        revised: true
+      },
+      {
+        id: 104,
+        category: "商法・金商法",
+        article: "商法521条・526条",
+        title: "商事留置権・買主の検査通知義務",
+        purpose: "商取引の信用維持と迅速な決済・紛争の早期解決",
+        standard: "521条（商人間・双方商行為・**牽連性不要**）／526条（遅滞なく検査・直ちに通知しないと契約不適合責任追及不可。直ちに発見できない不適合は**6箇月以内**：2項後段）",
+        note: "521条は債務者所有物に限る。526条は売主が悪意のときは適用なし（3項）。",
+        revised: true
+      },
+      {
+        id: 105,
+        category: "商法・金商法",
+        article: "金商法18条・21条・22条",
+        title: "有価証券届出書等の虚偽記載責任（発行市場）",
+        purpose: "発行市場における投資家保護と適正な情報開示の確保",
+        standard: "発行者（18条：**無過失責任**）／役員・引受証券会社等（21条：**過失責任**・相当な注意の証明で免責）／**22条＝募集・売出し以外（流通市場）で取得した者**への責任（18・21条を準用）",
+        note: "流通市場の継続開示責任（21条の2・24条の4）と対比して押さえる。",
+        revised: true
+      },
+      {
+        id: 106,
+        category: "商法・金商法",
+        article: "金商法21条の2・24条の4",
+        title: "有価証券報告書等の虚偽記載責任（流通市場）",
+        purpose: "流通市場における投資家の損害回復と適正な開示の確保",
+        standard: "発行者（21条の2：**無過失責任**＋損害額推定）／役員等（24条の4：**過失責任**・相当な注意の証明で免責）",
+        note: "民法709条と比べ、投資家の立証負担を大幅に軽減している点が核心。",
+        revised: false
+      },
+      {
+        id: 107,
+        category: "商法・金商法",
+        article: "金商法27条の2（令和6年改正）",
+        title: "公開買付制度（TOB）・30%ルール",
+        purpose: "経営支配権移転を伴う買付けの透明性・売却機会の平等",
+        standard: "2026年5月1日施行で旧「3分の1超」から**「30%ルール」**へ引下げ＋**市場内取引（立会内買付け）も対象化**（急速買付け規制廃止・僅少買付け0.5%未満の除外新設・形式的特別関係者から親族等削除）",
+        note: "令和9年論文式では完全施行済みの改正論点。※閾値間取引・適用除外の細目は要法令基準集確認。",
+        revised: true
+      },
+      {
+        id: 108,
+        category: "商法・金商法",
+        article: "金商法27条の23（令和6年改正）",
+        title: "大量保有報告制度（5%ルール）",
+        purpose: "大量取得状況の迅速な開示による投資家保護・市場透明性",
+        standard: "5%超保有で5営業日以内報告／2026年5月1日施行で①**重要提案行為等**の明確化、②**共同保有者**（協働エンゲージメントを行う機関投資家の特例）の明確化、③**現金決済型デリバティブ**の規制",
+        note: "令和9年論文式では完全施行済みの改正論点。※改正項・号の細目は要法令基準集確認。",
+        revised: true
+      },
+      {
+        id: 109,
+        category: "商法・金商法",
+        article: "金商法166条・令和8年改正金商法（法律第64号）",
+        title: "インサイダー取引規制＆令和8年改正の最新論点",
+        purpose: "証券市場の公正性・健全性に対する一般投資家の信頼確保／サステナビリティ開示の信頼性担保",
+        standard: "166条：①会社関係者等が②**重要事実**を知り③**公表前**に売買禁止（軽微基準除外・情報伝達等167条の2）／令和8年改正（2026年7月公布）：①**サステナビリティ情報開示・第三者保証**（2027年4月1日施行・段階的適用）、②**暗号資産の金商法移管とインサイダー取引規制新設（171条の7以下）**（公布後1年以内の政令日施行）",
+        note: "暗号資産規制の施行日や令和9年論文式での出題範囲採否は、最新の「出題範囲の要旨」と予備校テキストで必ず最終確認。",
+        revised: true
+      }
+    ];
+
+    // =========================================================================
+    // 2. 状態管理と永続化（v2からの自動進捗引き継ぎ対応）
+    // =========================================================================
+    const STORAGE_KEY = "cpa_company_law_cards_v3";
+    const LEGACY_KEYS = ["cpa_company_law_cards_v2", "cpa_company_law_cards_v1"];
+
+    let state = {
+      cards: [],
+      progress: {}, // { [cardId]: { status: 'unseen'|'again'|'mastered', starred: boolean } }
+      mode: "study", // 'study' | 'list'
+      categoryFilter: "ALL",
+      statusFilter: "ALL", // 'ALL' | 'unmastered' | 'again' | 'mastered' | 'starred' | 'revised'
+      searchQuery: "",
+      shuffled: false,
+      shuffleOrder: [],
+      currentIndex: 0,
+      answerOpen: false,
+      listAllOpen: false,
+      listOpenIds: {}
+    };
+
+    function getProgress(cardId) {
+      return state.progress[cardId] || { status: "unseen", starred: false };
+    }
+
+    function saveState() {
+      try {
+        const payload = {
+          version: 3,
+          cards: state.cards,
+          progress: state.progress
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        showToast("保存に失敗しました（容量不足などの可能性があります）");
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.cards) && parsed.cards.length > 0) {
+            state.cards = parsed.cards;
+            state.progress = parsed.progress || {};
+            return;
+          }
+        }
+      } catch (e) {
+        // 破損時は初期化へフォールバック
+      }
+
+      // 初回起動：v3初期データをセットし、旧v2の進捗があれば自動引き継ぎ
+      state.cards = INITIAL_CARDS.map(c => ({ ...c }));
+      state.progress = {};
+
+      let migratedCount = 0;
+      for (const oldKey of LEGACY_KEYS) {
+        try {
+          const oldRaw = localStorage.getItem(oldKey);
+          if (!oldRaw) continue;
+          const oldData = JSON.parse(oldRaw);
+          const oldCards = Array.isArray(oldData.cards) ? oldData.cards : (Array.isArray(oldData) ? oldData : []);
+          const oldProgress = oldData.progress || {};
+
+          // タイトルまたは条文一致で引き継ぎ（本文は必ずv3を優先）
+          state.cards.forEach(v3Card => {
+            const matchedOld = oldCards.find(oc =>
+              (oc.title && oc.title === v3Card.title) ||
+              (oc.article && oc.article === v3Card.article)
+            );
+            let p = null;
+            if (matchedOld) {
+              p = oldProgress[matchedOld.id] || (matchedOld.status || matchedOld.starred ? { status: matchedOld.status || "unseen", starred: !!matchedOld.starred } : null);
+            } else if (oldProgress[v3Card.id]) {
+              p = oldProgress[v3Card.id];
+            }
+            if (p && (p.status === "mastered" || p.status === "again" || p.starred)) {
+              state.progress[v3Card.id] = {
+                status: p.status === "mastered" || p.status === "again" ? p.status : "unseen",
+                starred: !!p.starred
+              };
+              migratedCount++;
+            }
+          });
+          if (migratedCount > 0) break;
+        } catch (e) {
+          // 旧データ読込失敗は無視
+        }
+      }
+
+      saveState();
+      if (migratedCount > 0) {
+        setTimeout(() => showToast(`旧版の進捗（${migratedCount}件）をv3へ自動引き継ぎしました`), 400);
+      }
+    }
+
+    // =========================================================================
+    // 3. ユーティリティ（HTMLエスケープ・マーカー変換・トースト・確認ダイアログ）
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatHighlighted(str) {
+      const escaped = escapeHtml(str);
+      return escaped.replace(/\*\*(.+?)\*\*/g, '<span class="marker-highlight">$1</span>');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 2400);
+    }
+
+    let confirmCallback = null;
+    function openConfirm(title, message, okLabel, onOk) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      document.getElementById("confirmOkBtn").textContent = okLabel || "実行する";
+      confirmCallback = onOk;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirm() {
+      document.getElementById("confirmModal").classList.add("hidden");
+      confirmCallback = null;
+    }
+
+    // =========================================================================
+    // 4. フィルタリング＆シャッフル
+    // =========================================================================
+    function getFilteredCards() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = state.cards.filter(card => {
+        if (state.categoryFilter !== "ALL" && card.category !== state.categoryFilter) {
+          return false;
+        }
+        const prog = getProgress(card.id);
+        if (state.statusFilter === "unmastered" && prog.status === "mastered") return false;
+        if (state.statusFilter === "again" && prog.status !== "again") return false;
+        if (state.statusFilter === "mastered" && prog.status !== "mastered") return false;
+        if (state.statusFilter === "starred" && !prog.starred) return false;
+        if (state.statusFilter === "revised" && !card.revised) return false;
+
+        if (q) {
+          const hay = `${card.category} ${card.article} ${card.title} ${card.purpose} ${card.standard} ${card.note}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.shuffled) {
+        const orderMap = new Map(state.shuffleOrder.map((id, idx) => [id, idx]));
+        list.sort((a, b) => (orderMap.get(a.id) ?? 9999) - (orderMap.get(b.id) ?? 9999));
+      }
+      return list;
+    }
+
+    function rebuildShuffleOrder() {
+      const ids = state.cards.map(c => c.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      state.shuffleOrder = ids;
+    }
+
+    // =========================================================================
+    // 5. 描画関数
+    // =========================================================================
+    function renderHeaderStats() {
+      const total = state.cards.length;
+      const mastered = state.cards.filter(c => getProgress(c.id).status === "mastered").length;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      document.getElementById("masteredCountText").textContent = `${mastered} / ${total}問`;
+      document.getElementById("masteredPercentText").textContent = `${pct}%`;
+      document.getElementById("masteredProgressBar").style.width = `${pct}%`;
+    }
+
+    function renderFilters() {
+      const statusDefs = [
+        { key: "ALL", label: "すべて" },
+        { key: "unmastered", label: "未習得" },
+        { key: "again", label: "×もう一度" },
+        { key: "mastered", label: "○覚えた" },
+        { key: "starred", label: "★要チェック" },
+        { key: "revised", label: "v3修正・追加" }
+      ];
+
+      const statusRow = document.getElementById("statusFilterRow");
+      statusRow.innerHTML = statusDefs.map(s => {
+        const active = state.statusFilter === s.key;
+        const cls = active
+          ? "bg-indigo-900 text-white border-indigo-900 shadow-xs"
+          : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+        return `<button type="button" data-status="${s.key}" class="status-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${cls}">${s.label}</button>`;
+      }).join("");
+
+      statusRow.querySelectorAll(".status-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.statusFilter = btn.dataset.status;
+          state.currentIndex = 0;
+          state.answerOpen = false;
+          renderAll();
+        });
+      });
+
+      // 分野フィルター（各分野の習得数/総数表示）
+      const catRow = document.getElementById("categoryFilterRow");
+      const allMastered = state.cards.filter(c => getProgress(c.id).status === "mastered").length;
+      const usedCats = [...new Set([...CATEGORIES, ...state.cards.map(c => c.category)])];
+
+      const catItems = [
+        { key: "ALL", label: `全分野 (${allMastered}/${state.cards.length})` },
+        ...usedCats.map(cat => {
+          const inCat = state.cards.filter(c => c.category === cat);
+          const mCat = inCat.filter(c => getProgress(c.id).status === "mastered").length;
+          return { key: cat, label: `${cat} (${mCat}/${inCat.length})` };
+        }).filter(item => !item.label.endsWith("(0/0)"))
+      ];
+
+      catRow.innerHTML = catItems.map(c => {
+        const active = state.categoryFilter === c.key;
+        const cls = active
+          ? "bg-indigo-50 text-indigo-900 border-indigo-400 font-bold"
+          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+        return `<button type="button" data-cat="${escapeHtml(c.key)}" class="cat-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-medium border transition ${cls}">${escapeHtml(c.label)}</button>`;
+      }).join("");
+
+      catRow.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.categoryFilter = btn.dataset.cat;
+          state.currentIndex = 0;
+          state.answerOpen = false;
+          renderAll();
+        });
+      });
+    }
+
+    function getStatusBadgeHtml(status) {
+      if (status === "mastered") {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">覚えた ○</span>`;
+      }
+      if (status === "again") {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">もう一度 ×</span>`;
+      }
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500">未学習</span>`;
+    }
+
+    function renderStudyView(filtered) {
+      const container = document.getElementById("studyCardContainer");
+      const counter = document.getElementById("studyCounterText");
+      const actionBar = document.getElementById("bottomActionBar");
+
+      if (state.mode !== "study") {
+        actionBar.classList.add("hidden");
+        return;
+      }
+
+      if (filtered.length === 0) {
+        counter.textContent = "0 / 0";
+        actionBar.classList.add("hidden");
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm">
+            <p class="text-sm font-bold text-slate-700">条件に一致するカードがありません</p>
+            <p class="text-xs text-slate-500 mt-1">フィルターや検索キーワードを変更してください。</p>
+            <button id="clearFiltersEmptyBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-indigo-900 text-white text-xs font-semibold">フィルターを解除</button>
+          </div>
+        `;
+        document.getElementById("clearFiltersEmptyBtn").addEventListener("click", () => {
+          state.categoryFilter = "ALL";
+          state.statusFilter = "ALL";
+          state.searchQuery = "";
+          document.getElementById("searchInput").value = "";
+          state.currentIndex = 0;
+          renderAll();
+        });
+        return;
+      }
+
+      actionBar.classList.remove("hidden");
+      if (state.currentIndex >= filtered.length) state.currentIndex = 0;
+      if (state.currentIndex < 0) state.currentIndex = filtered.length - 1;
+
+      const card = filtered[state.currentIndex];
+      const prog = getProgress(card.id);
+      counter.textContent = `${state.currentIndex + 1} / ${filtered.length}`;
+
+      // 下部アクションバーの★ボタン状態更新
+      const starBtn = document.getElementById("actionStarBtn");
+      if (prog.starred) {
+        starBtn.className = "col-span-2 py-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-500 font-bold text-lg flex items-center justify-center transition shadow-sm active:scale-[0.98]";
+      } else {
+        starBtn.className = "col-span-2 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-400 font-bold text-lg flex items-center justify-center transition shadow-sm active:scale-[0.98]";
+      }
+
+      const revisedTag = card.revised
+        ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">v3改訂</span>`
+        : "";
+
+      container.innerHTML = `
+        <article id="activeFlashcard" class="bg-white rounded-3xl border border-slate-200/90 shadow-md overflow-hidden cursor-pointer select-none active:scale-[0.995] transition">
+          <div class="p-5 sm:p-6">
+            <!-- カード上部メタ -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-800">${escapeHtml(card.category)}</span>
+                <span class="text-xs font-semibold text-slate-400">No.${card.id}</span>
+                ${getStatusBadgeHtml(prog.status)}
+                ${revisedTag}
+              </div>
+              <button id="cardEditBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-indigo-800 hover:bg-indigo-50 border border-slate-200 transition">
+                編集
+              </button>
+            </div>
+
+            <!-- 問題面：条文＋テーマ -->
+            <div class="mb-4">
+              <p class="text-[11px] font-bold text-indigo-700 tracking-wide mb-1">条文</p>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug tracking-tight">${escapeHtml(card.article)}</h2>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <p class="text-[11px] font-semibold text-slate-500 mb-0.5">テーマ・論点</p>
+              <p class="text-sm sm:text-base font-bold text-slate-800 leading-snug">${escapeHtml(card.title)}</p>
+            </div>
+
+            <!-- 解答開閉ヒント or 解答パネル -->
+            ${state.answerOpen ? `
+              <div class="answer-panel mt-5 space-y-3 pt-4 border-t border-slate-100">
+                <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                  <div class="flex items-center gap-1.5 mb-1.5">
+                    <span class="w-5 h-5 rounded-md bg-indigo-800 text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+                    <span class="text-xs font-bold text-indigo-950">条文の趣旨</span>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-800 leading-relaxed">${formatHighlighted(card.purpose)}</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+                  <div class="flex items-center gap-1.5 mb-1.5">
+                    <span class="w-5 h-5 rounded-md bg-amber-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+                    <span class="text-xs font-bold text-amber-950">規範の基準語（あてはめの物差し）</span>
+                  </div>
+                  <p class="text-sm font-medium text-slate-900 leading-relaxed">${formatHighlighted(card.standard)}</p>
+                </div>
+
+                ${card.note ? `
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <p class="text-[11px] font-bold text-slate-500 mb-1">二項対立メモ・注意</p>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${formatHighlighted(card.note)}</p>
+                  </div>
+                ` : ""}
+
+                <p class="text-center text-[11px] text-slate-400 pt-1">カードをタップして解答を閉じる</p>
+              </div>
+            ` : `
+              <div class="mt-5 py-4 rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/30 text-center">
+                <p class="text-sm font-bold text-indigo-800">タップして解答を表示</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">① 条文の趣旨 ／ ② 規範の基準語</p>
+              </div>
+            `}
+          </div>
+        </article>
+      `;
+
+      // カード本体タップで開閉（編集ボタンは除外）
+      document.getElementById("activeFlashcard").addEventListener("click", (e) => {
+        if (e.target.closest("#cardEditBtn")) return;
+        state.answerOpen = !state.answerOpen;
+        renderStudyView(getFilteredCards());
+      });
+
+      document.getElementById("cardEditBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        openEditModal(card);
+      });
+    }
+
+    function renderListView(filtered) {
+      document.getElementById("listCountText").textContent = `該当 ${filtered.length}件`;
+      document.getElementById("toggleAllAnswersBtn").textContent = state.listAllOpen ? "解答をすべて閉じる" : "解答をすべて開く";
+
+      const container = document.getElementById("listContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            条件に一致するカードがありません。
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(card => {
+        const prog = getProgress(card.id);
+        const isOpen = state.listAllOpen || !!state.listOpenIds[card.id];
+        const revisedTag = card.revised
+          ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">v3改訂</span>`
+          : "";
+        return `
+          <div class="list-card bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden" data-id="${card.id}">
+            <div class="list-card-header p-3.5 cursor-pointer hover:bg-slate-50/70 transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800">${escapeHtml(card.category)}</span>
+                    <span class="text-[11px] font-semibold text-slate-400">No.${card.id}</span>
+                    ${getStatusBadgeHtml(prog.status)}
+                    ${revisedTag}
+                  </div>
+                  <p class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(card.article)}</p>
+                  <p class="text-xs font-medium text-slate-600 mt-0.5">${escapeHtml(card.title)}</p>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" class="list-star-btn p-2 rounded-xl text-base leading-none ${prog.starred ? "text-amber-500" : "text-slate-300"}" data-id="${card.id}" title="要チェック">★</button>
+                  <button type="button" class="list-edit-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:bg-slate-100 border border-slate-200" data-id="${card.id}">編集</button>
+                </div>
+              </div>
+            </div>
+            ${isOpen ? `
+              <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-2">
+                <div>
+                  <span class="text-[10px] font-bold text-indigo-800">① 趣旨：</span>
+                  <span class="text-xs text-slate-800 leading-relaxed">${formatHighlighted(card.purpose)}</span>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-amber-800">② 基準語：</span>
+                  <span class="text-xs text-slate-900 leading-relaxed">${formatHighlighted(card.standard)}</span>
+                </div>
+                ${card.note ? `
+                  <div>
+                    <span class="text-[10px] font-bold text-slate-500">メモ：</span>
+                    <span class="text-xs text-slate-600 leading-relaxed">${formatHighlighted(card.note)}</span>
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".list-card-header").forEach(header => {
+        header.addEventListener("click", (e) => {
+          if (e.target.closest(".list-star-btn") || e.target.closest(".list-edit-btn")) return;
+          const id = Number(header.closest(".list-card").dataset.id);
+          if (state.listAllOpen) {
+            state.listAllOpen = false;
+            state.cards.forEach(c => { state.listOpenIds[c.id] = true; });
+            state.listOpenIds[id] = false;
+          } else {
+            state.listOpenIds[id] = !state.listOpenIds[id];
+          }
+          renderListView(getFilteredCards());
+        });
+      });
+
+      container.querySelectorAll(".list-star-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = Number(btn.dataset.id);
+          const cur = getProgress(id);
+          state.progress[id] = { ...cur, starred: !cur.starred };
+          saveState();
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll(".list-edit-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = Number(btn.dataset.id);
+          const card = state.cards.find(c => c.id === id);
+          if (card) openEditModal(card);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeaderStats();
+      renderFilters();
+      const filtered = getFilteredCards();
+
+      if (state.mode === "study") {
+        document.getElementById("studyView").classList.remove("hidden");
+        document.getElementById("listView").classList.add("hidden");
+        document.getElementById("tabStudy").className = "py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-900 shadow-sm";
+        document.getElementById("tabList").className = "py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900";
+        renderStudyView(filtered);
+      } else {
+        document.getElementById("studyView").classList.add("hidden");
+        document.getElementById("listView").classList.remove("hidden");
+        document.getElementById("bottomActionBar").classList.add("hidden");
+        document.getElementById("tabStudy").className = "py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900";
+        document.getElementById("tabList").className = "py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-900 shadow-sm";
+        renderListView(filtered);
+      }
+    }
+
+    // =========================================================================
+    // 6. 学習アクション（○・×・★・前後移動）
+    // =========================================================================
+    function markCurrentCard(status) {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      const card = filtered[state.currentIndex];
+      const cur = getProgress(card.id);
+      state.progress[card.id] = { ...cur, status };
+      saveState();
+
+      // 次のカードへ進む（フィルターで現在カードが除外される場合はインデックス維持）
+      const nextFiltered = getFilteredCards();
+      const stillExists = nextFiltered.some(c => c.id === card.id);
+      if (stillExists && nextFiltered.length > 1) {
+        state.currentIndex = (state.currentIndex + 1) % nextFiltered.length;
+      } else if (state.currentIndex >= nextFiltered.length) {
+        state.currentIndex = 0;
+      }
+      state.answerOpen = false;
+      renderAll();
+    }
+
+    function toggleStarCurrentCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      const card = filtered[state.currentIndex];
+      const cur = getProgress(card.id);
+      state.progress[card.id] = { ...cur, starred: !cur.starred };
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. 編集・新規追加・管理モーダル処理
+    // =========================================================================
+    function populateCategorySelect(selected) {
+      const sel = document.getElementById("editCategory");
+      const cats = [...new Set([...CATEGORIES, ...state.cards.map(c => c.category)])];
+      sel.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      sel.value = selected || cats[0];
+    }
+
+    function openEditModal(card) {
+      const isNew = !card;
+      document.getElementById("editModalTitle").textContent = isNew ? "カードを新規追加" : `カードNo.${card.id} を編集`;
+      document.getElementById("editCardId").value = isNew ? "" : String(card.id);
+      populateCategorySelect(isNew ? (state.categoryFilter !== "ALL" ? state.categoryFilter : CATEGORIES[0]) : card.category);
+      document.getElementById("editArticle").value = isNew ? "" : card.article;
+      document.getElementById("editTitle").value = isNew ? "" : card.title;
+      document.getElementById("editPurpose").value = isNew ? "" : card.purpose;
+      document.getElementById("editStandard").value = isNew ? "" : card.standard;
+      document.getElementById("editNote").value = isNew ? "" : (card.note || "");
+
+      const delBtn = document.getElementById("deleteCardBtn");
+      if (isNew) {
+        delBtn.classList.add("hidden");
+      } else {
+        delBtn.classList.remove("hidden");
+      }
+      document.getElementById("editModal").classList.remove("hidden");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.add("hidden");
+    }
+
+    function closeManageModal() {
+      document.getElementById("manageModal").classList.add("hidden");
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("JSONをクリップボードにコピーしました");
+      } catch (e) {
+        showToast("コピーに失敗しました");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 8. イベントリスナー登録
+    // =========================================================================
+    function bindEvents() {
+      document.getElementById("tabStudy").addEventListener("click", () => {
+        state.mode = "study";
+        renderAll();
+      });
+      document.getElementById("tabList").addEventListener("click", () => {
+        state.mode = "list";
+        renderAll();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        state.currentIndex = 0;
+        state.answerOpen = false;
+        renderAll();
+      });
+
+      document.getElementById("shuffleBtn").addEventListener("click", () => {
+        state.shuffled = !state.shuffled;
+        if (state.shuffled) rebuildShuffleOrder();
+        state.currentIndex = 0;
+        state.answerOpen = false;
+        const btn = document.getElementById("shuffleBtn");
+        document.getElementById("shuffleBtnText").textContent = state.shuffled ? "シャッフル中" : "通常順";
+        btn.className = state.shuffled
+          ? "shrink-0 px-3 py-2 rounded-xl border border-indigo-300 bg-indigo-50 text-indigo-800 text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition"
+          : "shrink-0 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition";
+        renderAll();
+      });
+
+      document.getElementById("prevCardBtn").addEventListener("click", () => {
+        const filtered = getFilteredCards();
+        if (filtered.length === 0) return;
+        state.currentIndex = (state.currentIndex - 1 + filtered.length) % filtered.length;
+        state.answerOpen = false;
+        renderStudyView(filtered);
+      });
+
+      document.getElementById("nextCardBtn").addEventListener("click", () => {
+        const filtered = getFilteredCards();
+        if (filtered.length === 0) return;
+        state.currentIndex = (state.currentIndex + 1) % filtered.length;
+        state.answerOpen = false;
+        renderStudyView(filtered);
+      });
+
+      document.getElementById("actionAgainBtn").addEventListener("click", () => markCurrentCard("again"));
+      document.getElementById("actionMasteredBtn").addEventListener("click", () => markCurrentCard("mastered"));
+      document.getElementById("actionStarBtn").addEventListener("click", () => toggleStarCurrentCard());
+
+      document.getElementById("toggleAllAnswersBtn").addEventListener("click", () => {
+        state.listAllOpen = !state.listAllOpen;
+        if (!state.listAllOpen) state.listOpenIds = {};
+        renderListView(getFilteredCards());
+      });
+
+      // 管理モーダル
+      document.getElementById("openManageBtn").addEventListener("click", () => {
+        document.getElementById("manageModal").classList.remove("hidden");
+      });
+      document.getElementById("closeManageModalBtn").addEventListener("click", closeManageModal);
+      document.getElementById("openAddSingleBtn").addEventListener("click", () => {
+        closeManageModal();
+        openEditModal(null);
+      });
+
+      // 編集フォーム
+      document.getElementById("closeEditModalBtn").addEventListener("click", closeEditModal);
+      document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+      document.getElementById("editForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const idVal = document.getElementById("editCardId").value;
+        const payload = {
+          category: document.getElementById("editCategory").value,
+          article: document.getElementById("editArticle").value.trim(),
+          title: document.getElementById("editTitle").value.trim(),
+          purpose: document.getElementById("editPurpose").value.trim(),
+          standard: document.getElementById("editStandard").value.trim(),
+          note: document.getElementById("editNote").value.trim()
+        };
+        if (idVal) {
+          const idx = state.cards.findIndex(c => c.id === Number(idVal));
+          if (idx !== -1) {
+            state.cards[idx] = { ...state.cards[idx], ...payload };
+          }
+          showToast("カードを更新しました");
+        } else {
+          const maxId = state.cards.reduce((m, c) => Math.max(m, c.id), 0);
+          state.cards.push({ id: maxId + 1, ...payload, revised: true });
+          showToast("新しいカードを追加しました");
+        }
+        saveState();
+        closeEditModal();
+        renderAll();
+      });
+
+      document.getElementById("deleteCardBtn").addEventListener("click", () => {
+        const id = Number(document.getElementById("editCardId").value);
+        openConfirm("カードの削除", `No.${id} のカードを削除しますか？`, "削除する", () => {
+          state.cards = state.cards.filter(c => c.id !== id);
+          delete state.progress[id];
+          saveState();
+          closeEditModal();
+          renderAll();
+          showToast("カードを削除しました");
+        });
+      });
+
+      // CSV/TSV一括取込
+      document.getElementById("bulkImportBtn").addEventListener("click", () => {
+        const raw = document.getElementById("bulkImportText").value.trim();
+        if (!raw) {
+          showToast("取り込むテキストを入力してください");
+          return;
+        }
+        const lines = raw.split(/\r?\n/).filter(l => l.trim());
+        let maxId = state.cards.reduce((m, c) => Math.max(m, c.id), 0);
+        let added = 0;
+        lines.forEach(line => {
+          const sep = line.includes("\t") ? "\t" : ",";
+          const cols = line.split(sep).map(s => s.trim());
+          if (cols.length >= 5) {
+            maxId++;
+            state.cards.push({
+              id: maxId,
+              category: cols[0] || "総則",
+              article: cols[1],
+              title: cols[2],
+              purpose: cols[3],
+              standard: cols[4],
+              note: cols[5] || "",
+              revised: true
+            });
+            added++;
+          }
+        });
+        if (added > 0) {
+          saveState();
+          document.getElementById("bulkImportText").value = "";
+          closeManageModal();
+          renderAll();
+          showToast(`${added}件のカードを追加しました`);
+        } else {
+          showToast("形式を確認してください（最低5列必要です）");
+        }
+      });
+
+      // JSON保存・コピー
+      document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+        const dataStr = JSON.stringify({ version: 3, cards: state.cards, progress: state.progress }, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `cpa_kigyouhou_cards_v3_backup.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("JSONファイルを保存しました");
+      });
+
+      document.getElementById("copyJsonBtn").addEventListener("click", () => {
+        const dataStr = JSON.stringify({ version: 3, cards: state.cards, progress: state.progress });
+        copyTextFallback(dataStr);
+      });
+
+      // JSON復元（ファイル / テキスト）
+      function applyJsonRestore(text) {
+        try {
+          const parsed = JSON.parse(text);
+          if (!Array.isArray(parsed.cards) || parsed.cards.length === 0) {
+            showToast("有効なカードデータが見つかりません");
+            return;
+          }
+          state.cards = parsed.cards;
+          state.progress = parsed.progress || {};
+          state.currentIndex = 0;
+          state.answerOpen = false;
+          saveState();
+          closeManageModal();
+          renderAll();
+          showToast(`${state.cards.length}件のデータを復元しました`);
+        } catch (e) {
+          showToast("JSONの読み込みに失敗しました");
+        }
+      }
+
+      document.getElementById("restoreJsonFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => applyJsonRestore(reader.result);
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("restoreJsonTextBtn").addEventListener("click", () => {
+        const txt = document.getElementById("restoreJsonText").value.trim();
+        if (!txt) {
+          showToast("JSON文字列を貼り付けてください");
+          return;
+        }
+        applyJsonRestore(txt);
+        document.getElementById("restoreJsonText").value = "";
+      });
+
+      // リセット
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        openConfirm("進捗のリセット", "すべての○・×・★の学習記録をリセットしますか？（カードの編集内容は残ります）", "リセットする", () => {
+          state.progress = {};
+          saveState();
+          closeManageModal();
+          renderAll();
+          showToast("進捗をリセットしました");
+        });
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        openConfirm("初期109問へ戻す", "カードの編集内容と進捗をすべて消去し、v3初期109問に戻しますか？", "初期化する", () => {
+          state.cards = INITIAL_CARDS.map(c => ({ ...c }));
+          state.progress = {};
+          state.currentIndex = 0;
+          state.answerOpen = false;
+          saveState();
+          closeManageModal();
+          renderAll();
+          showToast("初期109問にリセットしました");
+        });
+      });
+
+      // 確認モーダル
+      document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirm);
+      document.getElementById("confirmOkBtn").addEventListener("click", () => {
+        const cb = confirmCallback;
+        closeConfirm();
+        if (cb) cb();
+      });
+
+      // PCキーボードショートカット
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (!document.getElementById("editModal").classList.contains("hidden")) return;
+        if (!document.getElementById("manageModal").classList.contains("hidden")) return;
+        if (!document.getElementById("confirmModal").classList.contains("hidden")) return;
+        if (state.mode !== "study") return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          state.answerOpen = !state.answerOpen;
+          renderStudyView(getFilteredCards());
+        } else if (e.key === "1" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          markCurrentCard("again");
+        } else if (e.key === "2" || e.key === "ArrowRight") {
+          e.preventDefault();
+          markCurrentCard("mastered");
+        } else if (e.key === "s" || e.key === "S") {
+          e.preventDefault();
+          toggleStarCurrentCard();
+        }
+      });
+    }
+
+    // 初期化実行
+    loadState();
+    bindEvents();
+    renderAll();
+  </script>
+</body>
+</html>
